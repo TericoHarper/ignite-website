@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ignite Resource Center | College Park, GA</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<meta property="og:title" content="Ignite Resource Center">
+<meta property="og:description" content="Connecting College Park neighbors to food, clothing, rent and utility help, and more.">
+<meta name="description" content="Ignite Resource Center connects College Park residents to food, clothing, rent and utility help, senior services, youth programs and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2340; --ink-soft:#4A5072; --paper:#FFFFFF; --wash:#F2F4FA;
+  --red:#D7262B; --amber:#F2A21B; --indigo:#3A3D9C; --green:#4FAE6E;
+  --line:#DCE0EE;
+  --drive-bg:#E9EEFF; --drive-ink:#1E2340;
+  --slab:"Zilla Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+  --sans:"Public Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#EEF0F8; --ink-soft:#B4B9D2; --paper:#14172B; --wash:#1C2038;
+    --line:#2E3354; --indigo:#8C90F0; --green:#6FD08F; --red:#FF5A5E;
+    --drive-bg:#1F2550; --drive-ink:#EEF0F8;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#EEF0F8; --ink-soft:#B4B9D2; --paper:#14172B; --wash:#1C2038;
+  --line:#2E3354; --indigo:#8C90F0; --green:#6FD08F; --red:#FF5A5E;
+  --drive-bg:#1F2550; --drive-ink:#EEF0F8;
+}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--slab);line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:700}
+h3{font-size:1.35rem;font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+.lede{font-size:1.2rem;color:var(--ink-soft)}
+section{padding-block:clamp(4rem,8vw,6.5rem)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;border-radius:999px;padding:.8rem 1.35rem;font-size:1rem;border:2px solid transparent;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:currentColor}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:76px}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.chip{background:#fff;border-radius:10px;padding:4px 6px;display:inline-grid;place-items:center}
+.brand img{height:58px;width:auto}
+.brand span.name{font-family:var(--slab);font-weight:700;font-size:1.05rem;line-height:1.1}
+.brand small{display:block;font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--ink-soft)}
+nav.links{margin-left:auto;display:flex;gap:1.4rem;font-weight:600;font-size:.95rem}
+nav.links a{text-decoration:none}
+nav.links a:hover{color:var(--red)}
+.top .btn{padding:.55rem 1rem;font-size:.92rem}
+@media (max-width:900px){nav.links{display:none}.top .btn{margin-left:auto}.brand span.name{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#1E2340;padding:0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,43,.1) 30%,rgba(20,23,43,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-block:4rem 3.5rem}
+.hero h1{font-size:clamp(2.8rem,8vw,6.2rem);font-weight:700;max-width:12ch;line-height:.98}
+.hero p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:46ch;margin:1.25rem 0 1.75rem;color:#EEF0F8}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .btn-ghost{color:#fff}
+.vidtoggle{position:absolute;right:1rem;bottom:1rem;z-index:3;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:999px;padding:.45rem .9rem;font:600 .82rem var(--sans);cursor:pointer}
+.band{display:grid;grid-template-columns:repeat(4,1fr);height:14px}
+.band i:nth-child(1){background:#3A3D9C}.band i:nth-child(2){background:#F2A21B}.band i:nth-child(3){background:#D7262B}.band i:nth-child(4){background:#4FAE6E}
+
+/* facts */
+.facts{background:var(--wash)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-block:2rem}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--slab);font-size:1.25rem}
+.facts span{color:var(--ink-soft);font-size:.98rem}
+@media (max-width:760px){.facts .wrap{grid-template-columns:1fr;gap:1.1rem}}
+
+/* coat drive */
+.drive{background:var(--drive-bg);color:var(--drive-ink)}
+.drive .intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.drive .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.85rem;border-radius:6px;padding:.25rem .6rem;margin-bottom:1.1rem}
+.drive h2{font-size:clamp(2.4rem,5.5vw,4.2rem)}
+.drive .when{font-family:var(--slab);font-size:1.45rem;font-weight:600;color:var(--red);margin:.9rem 0 1.1rem}
+.drive .lede{color:inherit;opacity:.92}
+.drive .items{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem;padding:0;list-style:none}
+.drive .items li{border:1.5px solid currentColor;border-radius:999px;padding:.3rem .85rem;font-weight:600;font-size:.95rem}
+.drive .lead-photo{border-radius:18px;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 20px 50px -22px rgba(30,35,64,.55)}
+.stops{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;gap:.6rem}
+.stops li{display:grid;grid-template-columns:12px 1fr;gap:.8rem;align-items:baseline;font-weight:600}
+.stops li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);transform:translateY(1px)}
+.reels{display:grid;grid-template-columns:1fr minmax(0,300px);gap:1.5rem;margin-top:clamp(3rem,6vw,4.5rem);align-items:start}
+.reel video{width:100%;border-radius:14px;background:#000}
+.reel .wide{aspect-ratio:16/9}
+.reel .tall{aspect-ratio:9/16;max-height:640px;object-fit:cover}
+.reel p{font-size:.95rem;margin:.65rem 0 0;opacity:.85}
+.strip{display:grid;grid-template-columns:1.3fr .8fr 1.3fr .8fr;gap:12px;margin-top:1.5rem}
+.strip img{width:100%;height:280px;object-fit:cover;border-radius:12px}
+.drive .give-line{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+.drive .give-line p{margin:0}
+.thanks{font-size:.95rem;margin-top:1.2rem;opacity:.8}
+@media (max-width:900px){.drive .intro{grid-template-columns:1fr}.reels{grid-template-columns:1fr}.reel .tall{max-width:340px}.strip{grid-template-columns:1fr 1fr}.strip img{height:200px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.about img{border-radius:18px;width:100%;aspect-ratio:1;object-fit:cover}
+.about h2{margin-bottom:1rem}
+@media (max-width:760px){.about .wrap{grid-template-columns:1fr}.about img{max-width:300px}}
+
+/* help */
+.help{background:var(--wash)}
+.help .head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3rem}
+.help .head p{margin:0}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--ink)}
+.svc > div{padding:1.4rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:14px 1fr;gap:1rem}
+.svc > div:nth-child(odd){padding-right:2.5rem}
+.svc > div::before{content:"";width:14px;height:14px;border-radius:50%;margin-top:.45rem;background:var(--c)}
+.svc h3{margin-bottom:.3rem}
+.svc p{margin:0;color:var(--ink-soft);font-size:1rem}
+@media (max-width:760px){.help .head,.svc{grid-template-columns:1fr}.svc > div:nth-child(odd){padding-right:0}}
+
+/* steps */
+.steps .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--slab);font-weight:700;font-size:2.4rem;line-height:1;color:var(--red)}
+.steps li p{margin:.35rem 0 0;color:var(--ink-soft)}
+.visit{margin-top:2rem;padding:1.4rem 1.5rem;border-left:5px solid var(--amber);background:var(--wash)}
+.visit p{margin:.2rem 0}
+.steps .pic{border-radius:16px;margin-top:2rem;aspect-ratio:4/5;object-fit:cover;object-position:center 60%;width:100%}
+@media (max-width:860px){.steps .wrap{grid-template-columns:1fr}.steps .pic{aspect-ratio:4/3}}
+
+/* shoes */
+.story{background:var(--wash)}
+.story .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+.story video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9}
+.story .pic{border-radius:14px;margin-top:1.4rem;aspect-ratio:3/2;object-fit:cover;width:100%}
+@media (max-width:860px){.story .wrap{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery .lede{margin-top:.6rem}
+.masonry{columns:3 300px;column-gap:14px;margin-top:2.5rem}
+.masonry figure{margin:0 0 14px;break-inside:avoid;position:relative;border-radius:12px;overflow:hidden;background:var(--wash)}
+.masonry img{width:100%;height:auto}
+.masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.8rem .9rem .7rem;font-size:.9rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(20,23,43,.85))}
+
+/* partners */
+.partners{border-top:1px solid var(--line);padding-block:3.5rem}
+.partners .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem;align-items:start}
+.partners ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.partners li{background:var(--wash);border-radius:8px;padding:.55rem .95rem;font-weight:600;font-size:.97rem}
+@media (max-width:760px){.partners .wrap{grid-template-columns:1fr}}
+
+/* give */
+.give{background:var(--red);color:#fff}
+.give .wrap{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.give h2{color:#fff}
+.give .pic{border-radius:16px;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%}
+.give .opt{border-top:2px solid rgba(255,255,255,.55);padding-top:1.2rem;margin-bottom:1.8rem}
+.give .opt h3{margin-bottom:.4rem}
+.give .opt p{color:#FFE9E9}
+.give .btn{background:#fff;color:#B01C21}
+@media (max-width:900px){.give .wrap{grid-template-columns:1fr}.give .pic{max-width:360px;aspect-ratio:4/5}}
+
+/* footer */
+footer{background:#1E2340;color:#E4E7F3;padding-block:3.5rem 2.5rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem}
+footer .chip{padding:10px;border-radius:12px}
+footer .chip img{height:110px;width:auto}
+footer h3{font-size:1.1rem;margin-bottom:.7rem;color:#fff}
+footer p{margin:.25rem 0;font-size:.97rem}
+footer a{color:#fff}
+footer .fine{grid-column:1/-1;border-top:1px solid #353B63;padding-top:1.2rem;font-size:.85rem;color:#A6ACC9;max-width:none}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ignite Resource Center home">
+      <span class="chip"><img src="img/logo.png" alt="Ignite logo"></span>
+      <span class="name">Ignite Resource Center<small>College Park, Georgia</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#coat-drive">Coat drive</a>
+      <a href="#help">Get help</a>
+      <a href="#community">Community</a>
+      <a href="#give">Give</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-red" href="tel:+17707020522">Call 770-702-0522</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Welcome">
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <h1>Help is closer than you think.</h1>
+    <p>Ignite connects College Park neighbors with food, clothing, rent and utility help, and the people who can make it happen. Tell us what you need and we'll help you find it.</p>
+    <div class="actions">
+      <a class="btn btn-red" href="#help">Find help</a>
+      <a class="btn btn-ghost" href="#coat-drive">See the coat drive</a>
+    </div>
+  </div>
+  <button class="vidtoggle" id="vidToggle" type="button">Pause video</button>
+</section>
+<div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b>3707 Main Street</b><span>Right here in College Park, GA 30337</span></div>
+    <div><b>By appointment</b><span>Monday to Thursday, 11 a.m. to 3 p.m.</span></div>
+    <div><b>Serving the Tri-Cities</b><span>College Park, East Point and Hapeville</span></div>
+  </div>
+</div>
+
+<section class="drive" id="coat-drive">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Latest from Ignite</span>
+        <h2>Winter Coat Drive</h2>
+        <p class="when">Delivered this fall</p>
+        <p class="lede">Our neighbors filled bag after bag with new coats, hats, gloves and scarves. Then we loaded up the car and brought them straight to the people who needed them.</p>
+        <ul class="stops" aria-label="Where the coats went">
+          <li style="--c:var(--amber)">Students at College Park Elementary</li>
+          <li style="--c:var(--green)">Students at The Main Street Academy</li>
+          <li style="--c:var(--red)">Families who lost their homes in fires</li>
+          <li style="--c:var(--indigo)">Veterans who need support services</li>
+        </ul>
+        <ul class="items" aria-label="Items collected">
+          <li>Coats</li><li>Hats</li><li>Gloves</li><li>Scarves</li>
+        </ul>
+      </div>
+      <img class="lead-photo" src="img/cpe_group.jpg" alt="Ignite volunteers and College Park Elementary staff holding bags of donated winter gear">
+    </div>
+
+    <div class="reels">
+      <div class="reel">
+        <video class="wide" controls preload="metadata" playsinline poster="media/coat-cpe.jpg">
+          <source src="media/coat-cpe.mp4" type="video/mp4">
+        </video>
+        <p>Dropping off at College Park Elementary</p>
+      </div>
+      <div class="reel">
+        <video class="tall" controls preload="metadata" playsinline poster="media/coat-fire-msa.jpg">
+          <source src="media/coat-fire-msa.mp4" type="video/mp4">
+        </video>
+        <p>Bringing coats to a family after a house fire, then on to The Main Street Academy</p>
+      </div>
+    </div>
+
+    <div class="strip">
+      <img src="img/cpe_laugh.jpg" alt="Volunteers sharing a laugh while handing off coats at College Park Elementary" loading="lazy">
+      <img src="img/cpe_bags.jpg" alt="Two Ignite volunteers holding full bags of winter gear" loading="lazy">
+      <img src="img/msa_group.jpg" alt="Ignite volunteers with staff at The Main Street Academy" loading="lazy">
+      <img src="img/msa_shoes.jpg" alt="Ignite volunteer holding a bag with new sneakers" loading="lazy" style="object-position:center 35%">
+    </div>
+
+    <div class="give-line">
+      <p><strong>Want to help a child stay warm this winter?</strong> Coat donations can still be arranged by phone.</p>
+      <a class="btn btn-red" href="tel:+14048214924">Call 404-821-4924</a>
+    </div>
+    <p class="thanks">Thank you to every family, business and volunteer who gave.</p>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <img src="img/hands_logo.jpg" alt="The Ignite logo surrounded by hands joined together">
+    <div>
+      <h2>Who we are</h2>
+      <p class="lede">Ignite is a 501(c)(3) nonprofit in College Park. Our mission is simple. When someone is in crisis, we help them first, and then we help them find the resources to get back on their feet.</p>
+      <p>We work with the City of College Park and nonprofits across the Tri-Cities so people don't have to figure it out alone. During the pandemic, our volunteers worked with sponsors, city staff and council members to deliver over 600 meals to families.</p>
+    </div>
+  </div>
+</section>
+
+<section class="help" id="help">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we can help with</h2>
+      <p class="lede">When life throws something hard at you, finding the right door shouldn't be the hard part. We point you to the right place, fast.</p>
+    </div>
+    <div class="svc">
+      <div style="--c:var(--red)"><div><h3>Food</h3><p>Pantries, meal programs and food distribution events near you.</p></div></div>
+      <div style="--c:var(--amber)"><div><h3>Clothing</h3><p>Coats, school shoes and everyday clothing for kids and adults.</p></div></div>
+      <div style="--c:var(--indigo)"><div><h3>Rent and utility help</h3><p>Programs that can help you catch up and keep the lights on.</p></div></div>
+      <div style="--c:var(--green)"><div><h3>Senior services</h3><p>Support for older residents and the people who care for them.</p></div></div>
+      <div style="--c:var(--amber)"><div><h3>Youth programs</h3><p>Back-to-school drives, mentoring and activities for young people.</p></div></div>
+      <div style="--c:var(--red)"><div><h3>Shelter information</h3><p>Where to turn if you or your family need a safe place to stay.</p></div></div>
+      <div style="--c:var(--green)"><div><h3>Jobs</h3><p>Job leads, training and help getting ready to apply.</p></div></div>
+      <div style="--c:var(--indigo)"><div><h3>Crisis support</h3><p>If something just happened, like a fire, call us. Helping people in crisis comes first.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div>
+      <h2>How to get help</h2>
+      <p class="lede" style="margin-top:1rem">No long forms to start. A real person answers and walks through it with you.</p>
+      <img class="pic" src="img/festival.jpg" alt="Two Ignite volunteers at the Ignite table at an outdoor festival" loading="lazy">
+    </div>
+    <div>
+      <ol>
+        <li><div><h3>Call us</h3><p>Reach the center at 770-702-0522 and tell us a little about what's going on.</p></div></li>
+        <li><div><h3>Set a time</h3><p>We'll book an appointment so someone is ready for you when you arrive.</p></div></li>
+        <li><div><h3>Get connected</h3><p>We'll match you with the programs and partners that fit your situation, and follow up.</p></div></li>
+      </ol>
+      <div class="visit">
+        <p><strong>Ignite Resource Center</strong></p>
+        <p>3707 Main Street, College Park, GA 30337</p>
+        <p>Monday to Thursday, 11 a.m. to 3 p.m., by appointment</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="shoes">
+  <div class="wrap">
+    <div>
+      <video controls preload="metadata" playsinline poster="media/shoes.jpg">
+        <source src="media/shoes.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div>
+      <h2>Shoes for School</h2>
+      <p class="lede" style="margin-top:1rem">This summer we teamed up with the National Diamondback Alumni Pharmacy Group, LR Gistics, Boy Scouts of America, Twenty Pearls Foundation, and the City of College Park to collect brand-new sneakers for local kids before the first day of class.</p>
+      <p>The shoes were handed out at our back-to-school event. Hear from the families and volunteers who made it happen.</p>
+      <img class="pic" src="img/shoe_team.jpg" alt="Ignite volunteers in front of tables of sneakers sorted by size" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="community">
+  <div class="wrap">
+    <h2>Out in the community</h2>
+    <p class="lede">Holiday giveaways, Juneteenth, trunk-or-treat, senior bingo. You'll find us wherever our neighbors are.</p>
+    <div class="masonry">
+      <figure><img src="img/jt_selfie.jpg" alt="Ignite team members in Ignite polos at Juneteenth" loading="lazy"><figcaption>Juneteenth with the Ignite team</figcaption></figure>
+      <figure><img src="img/trunk2.jpg" alt="Ignite volunteer handing out treats from a decorated car trunk" loading="lazy"><figcaption>Trunk-or-treat</figcaption></figure>
+      <figure><img src="img/holiday_party.jpg" alt="Neighbors gathered at tables with Ignite banners in a gym decorated for the holidays" loading="lazy"><figcaption>Holiday gathering</figcaption></figure>
+      <figure><img src="img/bingo.jpg" alt="Ignite volunteer helping seniors play bingo" loading="lazy"><figcaption>Bingo with our seniors</figcaption></figure>
+      <figure><img src="img/coats.jpg" alt="Volunteers holding up new winter coats" loading="lazy"></figure>
+      <figure><img src="img/toys.jpg" alt="A table full of new toys behind an Ignite banner" loading="lazy"><figcaption>Toys ready for the holiday giveaway</figcaption></figure>
+      <figure><img src="img/jt_speaker.jpg" alt="Ignite leader speaking into a microphone at the Juneteenth celebration" loading="lazy"><figcaption>Speaking at the Juneteenth Parade and Freedom Celebration</figcaption></figure>
+      <figure><img src="img/sweaters.jpg" alt="Three Ignite volunteers in holiday sweaters" loading="lazy"><figcaption>Our holiday volunteers</figcaption></figure>
+      <figure><img src="img/scouts_shoes.jpg" alt="Scouts and Ignite volunteers behind a table of bagged sneakers" loading="lazy"><figcaption>Scouts helping with Shoes for School</figcaption></figure>
+      <figure><img src="img/youth.jpg" alt="Young Ignite volunteers at an outdoor festival tent" loading="lazy"><figcaption>Our youth volunteers</figcaption></figure>
+      <figure><img src="img/scouts_toys.jpg" alt="Ignite volunteers and Scouts at a holiday toy giveaway" loading="lazy"></figure>
+      <figure><img src="img/shoes.jpg" alt="Ignite volunteers and neighbors celebrating at the resource center" loading="lazy"></figure>
+      <figure><img src="img/gala.jpg" alt="A guest greeting a woman at a community event in a gym" loading="lazy"></figure>
+      <figure><img src="img/booth.jpg" alt="Two volunteers smiling at a community booth" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="partners">
+  <div class="wrap">
+    <div><h3>We work with</h3><p style="color:var(--ink-soft);margin-top:.5rem">No one does this alone. These partners help us reach more people.</p></div>
+    <ul>
+      <li>City of College Park</li>
+      <li>College Park Police COPS Division</li>
+      <li>Recreation and Cultural Arts</li>
+      <li>United Way</li>
+      <li>American Red Cross</li>
+      <li>Destination College Park</li>
+    </ul>
+  </div>
+</div>
+
+<section class="give" id="give">
+  <div class="wrap">
+    <img class="pic" src="img/redcap.jpg" alt="Ignite volunteer in an Ignite shirt and red cap" loading="lazy">
+    <div>
+      <h2>Be part of it</h2>
+      <p style="color:#FFE9E9;margin-top:1rem;font-size:1.15rem">Every coat, every meal, every pair of shoes got where it was going because somebody showed up. There's room for you.</p>
+    </div>
+    <div>
+      <div class="opt"><h3>Volunteer</h3><p>Help at events, sort donations or greet families at check-in.</p><a class="btn" href="tel:+17707020522">Call to volunteer</a></div>
+      <div class="opt"><h3>Donate</h3><p>New clothing, school supplies and gift cards go straight to families who need them.</p><a class="btn" href="tel:+17707020522">Call to donate</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <span class="chip"><img src="img/logo.png" alt="Ignite, Connecting People to Resources"></span>
+      <p style="margin-top:1rem">A 501(c)(3) nonprofit serving College Park and the Tri-Cities.</p>
+    </div>
+    <div>
+      <h3>Visit or call</h3>
+      <p>3707 Main Street<br>College Park, GA 30337</p>
+      <p>Mon to Thu, 11 a.m. to 3 p.m.<br>By appointment</p>
+      <p><a href="tel:+17707020522">770-702-0522</a></p>
+    </div>
+    <div>
+      <h3>Stay in touch</h3>
+      <p><a href="mailto:connect@ignitecentercp.info">connect@ignitecentercp.info</a></p>
+      <p><a href="https://www.instagram.com/igniteresourcecentercp/" target="_blank" rel="noopener">Instagram @igniteresourcecentercp</a></p>
+    </div>
+    <p class="fine">&copy; 2026 Ignite Resource Center CP, Inc. Connecting People to Resources.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var v=document.getElementById('heroVid'), b=document.getElementById('vidToggle');
+  function set(p){ if(p){v.pause();b.textContent='Play video';} else {var r=v.play(); if(r&&r.catch) r.catch(function(){}); b.textContent='Pause video';} }
+  b.addEventListener('click',function(){ set(!v.paused); });
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); set(true); }
+  // only one video with sound at a time
+  var vids=[].slice.call(document.querySelectorAll('video[controls]'));
+  vids.forEach(function(x){ x.addEventListener('play',function(){ vids.forEach(function(y){ if(y!==x) y.pause(); }); }); });
+})();
+</script>
+</body>
+</html>
